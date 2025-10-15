@@ -1,0 +1,36 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of rows (m): ");
+        int m = sc.nextInt();
+
+        System.out.print("Enter number of columns (n): ");
+        int n = sc.nextInt();
+
+        Solution sol = new Solution();
+        int result = sol.uniquePaths(m, n);
+
+        System.out.println("Number of unique paths: " + result);
+    }
+}
+
+class Solution {
+    public int uniquePaths(int m, int n) {
+        int[][] grid = new int[m][n];
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == 0 || j == 0) {
+                    grid[i][j] = 1;
+                } else {
+                    grid[i][j] = grid[i - 1][j] + grid[i][j - 1];
+                }
+            }
+        }
+
+        return grid[m - 1][n - 1];
+    }
+}
